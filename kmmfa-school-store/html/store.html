@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store | KMMFA School Store</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+    <div class="shell" id="flash"></div>
+
+    <div class="shell">
+        <header class="store-head">
+            <h1>Store</h1>
+            <p>The best way to buy the school supplies you love.</p>
+        </header>
+
+        <!-- Category pills, the search box and the sort menu. -->
+        <div class="filter-bar">
+            <div id="category-pills"></div>
+            <form class="sort-form" action="store.html" method="get">
+                <input type="hidden" name="category" id="sort-category">
+                <input type="hidden" name="q" id="sort-search">
+                <label for="sort-select">Sort</label>
+                <select class="status-select" name="sort" id="sort-select">
+                    <option value="">Featured</option>
+                    <option value="deals">Deals first</option>
+                    <option value="price_asc">Price: low to high</option>
+                    <option value="price_desc">Price: high to low</option>
+                </select>
+            </form>
+            <span class="filter-count" id="filter-count"></span>
+        </div>
+
+        <div class="grid grid--4" id="product-grid" style="padding-bottom: 96px;"></div>
+    </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/page-store.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | KMMFA School Store</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+    <div class="shell" id="flash"></div>
+
+    <header class="admin-head">
+        <div class="shell">
+            <h1>Admin</h1>
+            <p>Products, stock and orders for KMMFA School Store.</p>
+        </div>
+    </header>
+
+    <div class="shell">
+        <!-- Shown instead of the panel when nobody is signed in as an admin. -->
+        <div id="admin-guard" hidden>
+            <div class="empty-state">
+                <h2>Admins only.</h2>
+                <p>Sign in with an admin account to manage products and orders.</p>
+                <p style="margin-top: 20px;"><a class="btn" href="login.html">Sign in</a></p>
+            </div>
+        </div>
+
+        <div id="admin-panel" hidden>
+            <div class="stat-row">
+                <div class="stat"><span>Products</span><strong id="stat-products">0</strong></div>
+                <div class="stat"><span>Orders</span><strong id="stat-orders">0</strong></div>
+                <div class="stat"><span>Revenue</span><strong id="stat-revenue">E£0</strong></div>
+                <div class="stat"><span>Low stock</span><strong id="stat-low-stock">0</strong></div>
+            </div>
+
+            <div class="admin-grid">
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2>Add a product</h2>
+                        <span class="card-cat">Appears in the store right away</span>
+                    </div>
+                    <div class="panel-body">
+                        <form id="addProductForm">
+                            <div class="add-form-grid">
+                                <div class="field">
+                                    <label for="name">Name</label>
+                                    <input type="text" name="name" id="name" required>
+                                </div>
+                                <div class="field">
+                                    <label for="tagline">Tagline</label>
+                                    <input type="text" name="tagline" id="tagline" placeholder="One short line">
+                                </div>
+                                <div class="field">
+                                    <label for="categoryId">Category</label>
+                                    <select name="categoryId" id="categoryId"></select>
+                                </div>
+                                <div class="field">
+                                    <label for="image">Image path</label>
+                                    <input type="text" name="image" id="image" value="assets/images/p-notebook.jpg">
+                                </div>
+                                <div class="field">
+                                    <label for="price">Price (E&pound;)</label>
+                                    <input type="number" name="price" id="price" step="0.01" min="1" required>
+                                </div>
+                                <div class="field">
+                                    <label for="discount">Discount (%)</label>
+                                    <input type="number" name="discount" id="discount" min="0" max="90" value="0">
+                                </div>
+                                <div class="field">
+                                    <label for="stock">Stock</label>
+                                    <input type="number" name="stock" id="stock" min="0" value="0">
+                                </div>
+                                <div class="field">
+                                    <label for="featured">Featured</label>
+                                    <select name="featured" id="featured">
+                                        <option value="no">No</option>
+                                        <option value="yes">Yes, show in The latest</option>
+                                    </select>
+                                </div>
+                                <div class="field field--wide">
+                                    <label for="description">Description</label>
+                                    <textarea name="description" id="description" rows="3"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-actions" style="max-width: 240px;">
+                                <button class="btn" type="submit">Add product</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2>Products</h2>
+                        <span class="card-cat" id="products-count"></span>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Discount</th>
+                                    <th>Stock</th>
+                                    <th>Featured</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2>Orders</h2>
+                        <span class="card-cat" id="orders-count"></span>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order</th>
+                                    <th>Customer</th>
+                                    <th>Phone</th>
+                                    <th>Address</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/page-admin.js"></script>
+</body>
+</html>

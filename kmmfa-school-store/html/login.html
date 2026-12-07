@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in | KMMFA School Store</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+    <div class="shell" id="flash"></div>
+
+    <div class="shell">
+        <div class="form-card">
+            <h1>Sign in</h1>
+            <p class="form-intro">Sign in to see your orders and check out faster.</p>
+
+            <div id="errors"></div>
+
+            <form id="loginForm">
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input type="text" name="username" id="username" autocomplete="username">
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password" autocomplete="current-password">
+                </div>
+                <div class="form-actions">
+                    <button class="btn" type="submit" id="loginBtn">Sign in</button>
+                </div>
+            </form>
+
+            <p class="form-alt">
+                New to KMMFA? <a href="register.html">Create an account</a>
+            </p>
+        </div>
+    </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/page-login.js"></script>
+</body>
+</html>
